@@ -1,0 +1,55 @@
+[subs="verbatim"]
+....
+             _                    _                       __     __     _ _               
+   __ _  ___| |___ _ ____   ___ _| |    ___  __ _ _ __ _ _\ \   / /   _| | | ____ _ _ __  
+  / _` |/ __| / __| '_ \ \ / (_|_) |   / _ \/ _` | '__| '_ \ \ / / | | | | |/ / _` | '_ \ 
+ | (_| | (__| \__ \ |_) \ V / _ _| |__|  __/ (_| | |  | | | \ V /| |_| | |   < (_| | | | |
+  \__,_|\___|_|___/ .__/ \_/ (_|_)_____\___|\__,_|_|  |_| |_|\_/  \__,_|_|_|\_\__,_|_| |_|
+                  |_|
+....
+
+[[overview]]
+== overview
+
+`LearnVulkan` is a group study project that walks through the vulkan api from the ground up, the same way the widely known https://learnopengl.com/[LearnOpenGL] site walks through opengl.
+
+`aclspv::essential` is used as shader for this project, for it to improve and bettle test the shader language project.
+
+it is INSPIRED BY https://learnopengl.com/[LearnOpenGL]: the topics, their order and the narrative style follow the https://learnopengl.com/[LearnOpenGL index] as closely as the vulkan allows.
+every explanation, however, is written for vulkan, not translated from opengl.
+the goal is that someone who has read LearnOpenGL can open this project and find the same ground covered again, with the vulkan answers.
+
+[NOTE]
+===
+
+LearnOpenGL is a separate project by Joey de Vries, licensed under CC BY-NC 4.0.
+this project is not affiliated with, endorsed by, or derived from its source code; it only shares the same learning path. see <<credits>>.
+===
+
+== the study group
+
+this is a group study project, so nobody is expected to know the material
+before a topic is started. the procees is expected to be:
+
+. pick a topic from the LearnOpenGL index,
+. read the matching page for the *why*,
+. implement the Vulkan version, then write down what turned out to be
+  different in a note beside it,
+. open a pull request and review another member's work.
+
+see link:CONTRIBUTING.adoc[CONTRIBUTING.adoc] for the rules that keep the work consistent.
+
+[[credits]]
+== credits
+
+* https://learnopengl.com/[LearnOpenGL] -- the index this project follows, and the source of its teaching order and style. inspirational and conceptual only; none of its code or text is included here.
+* https://www.khronos.org/vulkan/[Khronos Group] -- the vulkan specification and the reference implementation of the api.
+* the members of the study group, whose work and questions make this repository what it is.
+
+[[license]]
+== license
+
+`LearnVulkan` is free software, released under the https://www.gnu.org/licenses/gpl-3.0.html[GNU General Public License v3.0 or later].
+the full text is in link:LICENSE[LICENSE].
+
+third-party material (LearnOpenGL itself, the vulkan specification and related documentation) keeps its own license.

@@ -1,0 +1,64 @@
+[#contributing]
+== contributing
+
+thanks for studying with us.
+this is a group study project:
+the goal is not shipping a library, it is each of us being able to explain every line we commit.
+keep that in mind when reviewing someone else's work.
+
+the topics come from the https://learnopengl.com/[LearnOpenGL index].
+when a topic is ambiguous, the https://learnopengl.com/[LearnOpenGL] page should answer the what and the vulkan specification should answer the how.
+
+== before you start
+
+* read the LearnOpenGL page for the topic you are touching.
+* i, a maintainer will make an issue which candidates an index of LearnOpenGL, and you can volunteer to take it.
+* when taken, you will be assigned to that issue. you SHOULD name your pull request as given by the maintainer.
+* build and run your work once on your machine before opening a pull request.
+
+== workflow
+
+. fork, or branch from `master`:
++
+[source,sh]
+----
+git switch -c topic/camera
+----
+. keep the change small: one topic, or one fix, per branch.
+. open a pull request that names the topic and links the `LearnOpenGL` page you followed.
+. at least one other member has to read and approve it. reviewing means saying whether you could have written it yourself, not just "LGTM".
+
+== conventions
+
+new directories, build targets and conventions are agreed on in an issue before the first one is added.
+there is no layout yet. when you do propose one:
+
+DO NOT COPY LearnOpenGL source. LearnOpenGL is CC BY-NC 4.0.
+if you need the idea, re-derive it and cite the page you read.
+that is what "inspired by" means here: we should share the syllabus, NOT the code.
+
+keep one build system: the top-level cmake project.
+DO NOT add a second one.
+
+DO NOT commit build output or compiled spir-v binaries.
+
+== what a good pull request looks like
+
+* the work runs on the reviewer's machine, not only on yours.
+* validation layers (`VK_LAYER_KHRONOS_validation`) are enabled in debug builds and print nothing.
+* the pull request explains what is different in vulkan compared with the LearnOpenGL page it follows.
+* unrelated files are not reformatted. whitespace-only commits make review harder.
+
+== reporting problems
+
+open an issue with the topic name, the vulkan validation output, and the GPU and driver you used.
+a failed validation message is more useful than "it is black".
+
+== licensing of contributions
+
+by contributing you agree that your work is released under the https://www.gnu.org/licenses/gpl-3.0.html[GNU General Public License v3.0 or later], the same as link:LICENSE[LICENSE].
+
+== references
+
+* https://learnopengl.com/[LearnOpenGL] -- the learning path this project follows.
+* https://registry.khronos.org/vulkan/[Vulkan specification].
