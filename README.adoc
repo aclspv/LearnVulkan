@@ -19,12 +19,9 @@ it is INSPIRED BY https://learnopengl.com/[LearnOpenGL]: the topics, their order
 every explanation, however, is written for vulkan, not translated from opengl.
 the goal is that someone who has read LearnOpenGL can open this project and find the same ground covered again, with the vulkan answers.
 
-[NOTE]
-===
-
-LearnOpenGL is a separate project by Joey de Vries, licensed under CC BY-NC 4.0.
-this project is not affiliated with, endorsed by, or derived from its source code; it only shares the same learning path. see <<credits>>.
-===
+NOTE: LearnOpenGL is a separate project by Joey de Vries, licensed under CC BY-NC 4.0.
+this project is not affiliated with, endorsed by, or derived from its source code; it only shares the same learning path.
+see <<credits>>.
 
 == the study group
 
