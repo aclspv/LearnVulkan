@@ -49,4 +49,6 @@ see link:CONTRIBUTING.adoc[CONTRIBUTING.adoc] for the rules that keep the work c
 `LearnVulkan` is free software, released under the https://www.gnu.org/licenses/gpl-3.0.html[GNU General Public License v3.0 or later].
 the full text is in link:LICENSE[LICENSE].
 
+`aclspv::essential`, which this project links against, is not part of `LearnVulkan` and is not covered by the GPLv3: it is distributed under the Apache License 2.0 WITH LLVM-exception (its own notice is preserved in its tree).
+
 third-party material (LearnOpenGL itself, the vulkan specification and related documentation) keeps its own license.

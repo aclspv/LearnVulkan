@@ -58,6 +58,8 @@ a failed validation message is more useful than "it is black".
 
 by contributing you agree that your work is released under the https://www.gnu.org/licenses/gpl-3.0.html[GNU General Public License v3.0 or later], the same as link:LICENSE[LICENSE].
 
+note that `aclspv::essential`, which this project links against, is not part of `LearnVulkan` and keeps its own license (Apache License 2.0 WITH LLVM-exception).
+
 == references
 
 * https://learnopengl.com/[LearnOpenGL] -- the learning path this project follows.
