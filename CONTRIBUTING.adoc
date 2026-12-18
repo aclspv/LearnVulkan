@@ -14,7 +14,16 @@ when a topic is ambiguous, the https://learnopengl.com/[LearnOpenGL] page should
 * read the LearnOpenGL page for the topic you are touching.
 * i, a maintainer will make an issue which candidates an index of LearnOpenGL, and you can volunteer to take it.
 * when taken, you will be assigned to that issue. you SHOULD name your pull request as given by the maintainer.
-* build and run your work once on your machine before opening a pull request.
+* once the issue is occupied, create the topic directory `list/<name>/` using the exact name given by the maintainer. that name is both the CMake target and the executable, so do not abbreviate or rename it on your own.
+* build and run your work once on your machine before opening a pull request:
++
+[source,sh]
+----
+cmake -S . -B build
+cmake --build build
+----
++
+re-run configure after adding or removing source files, and run `ctest` in the build directory if your change touches tests.
 
 == workflow
 
@@ -30,8 +39,15 @@ git switch -c topic/camera
 
 == conventions
 
-new directories, build targets and conventions are agreed on in an issue before the first one is added.
-there is no layout yet. when you do propose one:
+the repository already has a layout, so follow it:
+
+* `inc/` holds public headers of the `LearnVulkan` library.
+* `lib/` holds sources compiled into the `LearnVulkan` library. code that several topics share belongs here; put its header in `inc/`.
+* `list/<topic>/` holds one topic's executable. the directory name is the CMake target name and the resulting binary name; when you occupy an issue, create this directory with the name the maintainer gave you. put topic-local headers and shaders in that directory.
+the top-level `CMakeLists.txt` compiles `lib/*.c*` into `LearnVulkan`, and globs `list/<topic>/*.c*` into one executable per directory in `list/`.
+there is no list of targets to edit, but the globs are evaluated at configure time: re-run configure after adding, renaming or removing files.
+
+new conventions, directories or shared infrastructure beyond a new `list/<topic>/` directory are agreed on in an issue first.
 
 DO NOT COPY LearnOpenGL source. LearnOpenGL is CC BY-NC 4.0.
 if you need the idea, re-derive it and cite the page you read.
@@ -39,8 +55,10 @@ that is what "inspired by" means here: we should share the syllabus, NOT the cod
 
 keep one build system: the top-level cmake project.
 DO NOT add a second one.
+the build expects CMake 3.10 or newer, the Vulkan loader and headers, GLFW 3, and git (see link:README.adoc#building[the building section in README.adoc]).
+`ae2f/CoreScript` and `aclspv::essential` are fetched by the top-level configure; DO NOT vendor, copy or patch them inside this repository.
 
-DO NOT commit build output or compiled spir-v binaries.
+DO NOT commit build output (`build/`), the fetched `.submod/` tree, or compiled spir-v binaries.
 
 == what a good pull request looks like
 

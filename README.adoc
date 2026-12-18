@@ -23,6 +23,60 @@ NOTE: LearnOpenGL is a separate project by Joey de Vries, licensed under CC BY-N
 this project is not affiliated with, endorsed by, or derived from its source code; it only shares the same learning path.
 see <<credits>>.
 
+[[building]]
+== building
+
+[cols="1,3"]
+|===
+| CMake | 3.10 or newer
+| compiler | a C and C++ toolchain
+| Vulkan | the Vulkan loader and headers (`find_package(Vulkan REQUIRED)`), plus the SPIR-V tools `aclspv::essential` needs
+| GLFW | GLFW 3 (`find_package(glfw3 REQUIRED)`)
+| git | used at configure time to fetch `ae2f/CoreScript` and `aclspv::essential`
+|===
+
+configure and build out of source:
+
+[source,sh]
+----
+cmake -S . -B build
+cmake --build build
+----
+
+the first configure clones `ae2f/CoreScript` into `.submod/ae2f/CoreScript` and lets it fetch `aclspv::essential`.
+when the checkout already exists, configure runs `git pull` in it; a failed pull is only a warning, so an offline configure works with whatever is already there.
+
+the build creates the library `LearnVulkan` and one executable per subdirectory of `list/`, named after that directory (run e.g. `./build/<topic>`).
+subprojects also register tests with CTest; run them with `ctest` from the build directory.
+
+[NOTE]
+====
+the source lists are gathered with `file(GLOB)`.
+re-run configure after adding, renaming or removing source files.
+====
+
+some cache variables can be set at configure time when the defaults do not fit:
+
+[cols="1,3"]
+|===
+| `ae2f_ProjRoot` | source tree root, default `${CMAKE_CURRENT_SOURCE_DIR}`
+| `ae2f_BinRoot` | binary tree root, default `${CMAKE_CURRENT_BINARY_DIR}`
+| `ae2f_submod` | relative path under the project root where `CoreScript` is cloned, default `.submod`
+| `ae2f_host` | git server used for fetching, default `https://talkischeap.work.gd`
+|===
+
+== project layout
+
+[cols="1,3"]
+|===
+| `inc/` | public headers of the `LearnVulkan` library
+| `lib/` | library sources; compiled into the `LearnVulkan` target
+| `list/<topic>/` | one LearnOpenGL topic per directory; each directory becomes an executable target linked against `LearnVulkan`
+| `CMakeLists.txt` | the single build system for the project
+| `.submod/` | fetched `CoreScript` checkout (generated, not tracked)
+| `build/` | build output (generated, not tracked)
+|===
+
 == the study group
 
 this is a group study project, so nobody is expected to know the material
