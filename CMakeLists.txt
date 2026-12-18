@@ -62,4 +62,43 @@ add_subdirectory(${ae2f_CoreScript_Wh} ${ae2f_BinRoot}/ae2f/CoreScript)
 ae2f_CoreLibFetch(aclspv essential master)
 
 find_package(Vulkan REQUIRED)
-find_package(glfw REQUIRED)
+find_package(glfw3 REQUIRED)
+
+file(GLOB_RECURSE s ${PROJECT_SOURCE_DIR}/lib/*.c*)
+add_library(LearnVulkan ${s})
+target_link_libraries(LearnVulkan
+	PUBLIC Vulkan::Vulkan
+	PUBLIC aclspv::essential
+	PUBLIC glfw
+	)
+
+target_include_directories(LearnVulkan
+	PUBLIC ${PROJECT_SOURCE_DIR}/inc
+	)
+
+# https://stackoverflow.com/questions/7787823/cmake-how-to-get-the-name-of-all-subdirectories-of-a-directory
+macro(SUBDIRLIST result curdir)
+	file(GLOB children RELATIVE ${curdir} ${curdir}/*)
+	set(dirlist "")
+	foreach(child ${children})
+		if(IS_DIRECTORY ${curdir}/${child})
+			list(APPEND dirlist ${child})
+		endif()
+	endforeach()
+	set(${result} ${dirlist})
+endmacro()
+
+SUBDIRLIST(list ${PROJECT_SOURCE_DIR}/list)
+
+foreach(dir ${list})
+	file(GLOB_RECURSE s ${PROJECT_SOURCE_DIR}/list/${dir}/*.c*)
+	message(STATUS "have ${dir}")
+	add_executable(${dir} ${s})
+
+	target_link_libraries(${dir}
+		PRIVATE LearnVulkan
+		)
+	target_include_directories(${dir}
+		PRIVATE ${PROJECT_SOURCE_DIR}/list/${dir}
+		)
+endforeach()
