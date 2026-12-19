@@ -98,7 +98,10 @@ foreach(dir ${list})
 	target_link_libraries(${dir}
 		PRIVATE LearnVulkan
 		)
+
 	target_include_directories(${dir}
 		PRIVATE ${PROJECT_SOURCE_DIR}/list/${dir}
 		)
+
+	target_compile_definitions(${dir} _LearnVulkanPrefix ${PROJECT_SOURCE_DIR}/list/${dir})
 endforeach()
