@@ -107,5 +107,5 @@ foreach(dir ${list})
 		PRIVATE ${PROJECT_SOURCE_DIR}/list/${dir}
 		)
 
-	target_compile_definitions(${dir} PRIVATE _LearnVulkanPrefix ${PROJECT_SOURCE_DIR}/list/${dir})
+	target_compile_definitions(${dir} PRIVATE "_LearnVulkanPrefix=${PROJECT_SOURCE_DIR}/list/${dir}")
 endforeach()
