@@ -62,7 +62,11 @@ add_subdirectory(${ae2f_CoreScript_Wh} ${ae2f_BinRoot}/ae2f/CoreScript)
 ae2f_CoreLibFetch(aclspv essential master)
 
 find_package(Vulkan REQUIRED)
-find_package(glfw3 REQUIRED)
+# find_package(glfw3)
+
+if(NOT glfw3_FOUND)
+	ae2f_CoreLibFetch_DNS(glfw glfw glfw master https://github.com/)
+endif()
 
 file(GLOB_RECURSE s ${PROJECT_SOURCE_DIR}/lib/*.c*)
 add_library(LearnVulkan ${s})
