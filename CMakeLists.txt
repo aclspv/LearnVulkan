@@ -92,7 +92,11 @@ SUBDIRLIST(list ${PROJECT_SOURCE_DIR}/list)
 
 foreach(dir ${list})
 	file(GLOB_RECURSE s ${PROJECT_SOURCE_DIR}/list/${dir}/*.c*)
-	message(STATUS "have ${dir}")
+	if(NOT s)
+		continue()
+	endif()
+
+	message(STATUS "target ${dir}")
 	add_executable(${dir} ${s})
 
 	target_link_libraries(${dir}
@@ -103,5 +107,5 @@ foreach(dir ${list})
 		PRIVATE ${PROJECT_SOURCE_DIR}/list/${dir}
 		)
 
-	target_compile_definitions(${dir} _LearnVulkanPrefix ${PROJECT_SOURCE_DIR}/list/${dir})
+	target_compile_definitions(${dir} PRIVATE _LearnVulkanPrefix ${PROJECT_SOURCE_DIR}/list/${dir})
 endforeach()
