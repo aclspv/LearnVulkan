@@ -17,16 +17,38 @@ The first command reads `CMakeLists.txt` from the repository root (`-S .`), chec
 
 After adding, renaming, or removing source files, rerun both commands so CMake updates the source list.
 
+## What does GLFW do?
+
+Vulkan can render an image, but how do we open a window to display it? Each operating system has its own way of creating windows and handling events such as key presses and window resizes. GLFW gives us one interface for these tasks across platforms.
+
+If you've used GLFW with OpenGL, one detail changes. Before calling `glfwCreateWindow`, we set `glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API)`. This tells GLFW to create the window without an OpenGL context.
+
+To display images in that window, Vulkan needs a **surface** (`VkSurfaceKHR`) representing the window. GLFW helps us create it in two steps.
+
+1. Before creating the Vulkan instance, call `glfwGetRequiredInstanceExtensions` to find out which platform-specific extensions to enable.
+2. Once we have the instance and window, call `glfwCreateWindowSurface` to create the surface.
+
+## Why don't we use GLAD?
+
+In LearnOpenGL, GLFW creates an OpenGL context and GLAD loads the addresses of OpenGL functions so we can call them. We still need a way to reach the graphics driver with Vulkan.
+
+This project links to the **Vulkan loader** through CMake's `Vulkan::Vulkan` target. The loader provides core functions such as `vkCreateInstance` and routes calls to Vulkan drivers. When we need to look up an extension function, Vulkan provides `vkGetInstanceProcAddr` and `vkGetDeviceProcAddr`.
+
+GLAD can generate Vulkan bindings too, but the loader and these lookup functions already cover what we need.
+
 ## Finding dependencies
 
 ```cmake
 find_package(Vulkan REQUIRED)
-find_package(glfw3 REQUIRED)
+
+if(NOT glfw3_FOUND)
+    ae2f_CoreLibFetch_DNS(glfw glfw glfw master https://github.com/)
+endif()
 ```
 
-In this project, `find_package` searches for Vulkan and GLFW already installed on your system. The `REQUIRED` keyword tells CMake to stop configuration if it cannot find either package. The project downloads two other dependencies, `ae2f/CoreScript` and `aclspv::essential`, through Git.
+CMake stops configuration if it cannot find Vulkan. The project currently leaves `find_package(glfw3)` commented out, so it normally fetches GLFW from GitHub. It also fetches `ae2f/CoreScript` and `aclspv::essential` through Git.
 
-Once CMake finds both packages, we can refer to the Vulkan loader as `Vulkan::Vulkan` and GLFW as `glfw`. These names identify CMake targets that tell the build tool where to find the headers and which libraries to link. We can use these targets without hardcoding installation paths in `CMakeLists.txt`.
+The `Vulkan::Vulkan` and `glfw` targets tell the build tool where to find the headers and which libraries to link.
 
 ## Linking libraries
 
