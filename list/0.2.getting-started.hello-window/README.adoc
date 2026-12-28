@@ -1,0 +1,34 @@
+= Hello Window
+
+This example opens an 800 x 600 GLFW window and clears it to a dark teal color.
+Resize the window to see the framebuffer dimensions in the console.
+Press Esc or close the window to exit.
+
+== Build and run
+
+From the repository root, follow the link:../../README.adoc#building[build requirements] and run:
+
+[source,sh]
+----
+cmake -S . -B build
+cmake --build build --target 0.2.getting-started.hello-window
+----
+
+With Ninja on Windows, run `./build/0.2.getting-started.hello-window.exe`.
+On Linux, run `./build/0.2.getting-started.hello-window`.
+
+== How a frame reaches the window
+
+In https://learnopengl.com/Getting-started/Hello-Window[LearnOpenGL's Hello Window],
+GLFW swaps the OpenGL buffers. Here GLFW creates the window and Vulkan surface.
+Vulkan manages the images through a swapchain.
+
+. Acquire an image and wait for it to become available before writing to it.
+. Transition the image to `TRANSFER_DST_OPTIMAL` and fill it with `vkCmdClearColorImage`.
+  A solid background needs no shaders or graphics pipeline.
+. Transition the image to `PRESENT_SRC_KHR` and present it once the clear finishes.
+
+The example uses one queue for graphics and presentation and waits for it to finish
+each frame so it can reuse a single command buffer.
+When the framebuffer size changes, the main loop recreates the swapchain.
+While the framebuffer has zero width or height, it waits for window events.
